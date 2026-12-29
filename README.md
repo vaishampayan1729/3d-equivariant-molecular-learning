@@ -2,20 +2,69 @@
 
 How much of a molecular property can we predict from elemental composition alone? What do connectivity, spatial geometry and rotation-equivariant representations add?
 
-[01 · Exploring QM9](notebooks/01_qm9_exploration.ipynb) examines PyG graph tensors, bond orders, distances, angles, and the 19 molecular targets. It compares Matplotlib with interactive XYZ and MOL renderings. Subsequent studies will consider one target at a time before benchmarking models.
+## Environment and Installation
 
-## Run locally on Apple Silicon
+The exploratory analysis was developed and successfully executed
+on an Apple Silicon M3 MacBook Pro using CPU-based computation.
 
-From the repository root, with native Conda installed, run
+### Tested environment
+
+- Python 3.12.8
+- PyTorch 2.14.0
+- PyTorch Geometric 2.8.0.post1
+- NumPy 1.26.4
+- pandas 3.0.6
+- Matplotlib 3.11.2
+- SciPy 1.17.1
+- py3Dmol 3.0.0
+- JupyterLab 4.7.0
+
+### Installation
+
+Create and activate a Conda environment:
 
 ```bash
-conda create -n qm9-eda python=3.12 pip -y
-conda activate qm9-eda
-python -m pip install -r requirements.txt
-python -m ipykernel install --user --name qm9-eda --display-name "Python (QM9 EDA)"
-python -m jupyterlab notebooks/01_qm9_exploration.ipynb
+conda create -n gdl python=3.12.8 -y
+conda activate gdl
 ```
 
-Select **Python (QM9 EDA)** and run the cells in order. CPU is sufficient. The first load requires internet and caches [PyG QM9](https://pytorch-geometric.readthedocs.io/en/2.7.0/generated/torch_geometric.datasets.QM9.html) under `~/Library/Caches/molecular-learning/QM9`. Later runs reuse that cache. Use the environment above without RDKit for the preprocessed dataset. Interactive views require WebGL and may need network access.
+Install the project dependencies:
 
-The [QM9 dataset](https://doi.org/10.1038/sdata.2014.22) provides one equilibrium geometry per entry. Comparing isomers can reveal limitations of composition alone, but cannot isolate the effect of geometry when connectivity changes too.
+```bash
+python -m pip install -r requirements.txt
+```
+
+Register the Jupyter kernel:
+
+```bash
+python -m ipykernel install --user --name gdl --display-name "Python (gdl)"
+```
+
+Launch JupyterLab from the repository root:
+
+```bash
+jupyter lab
+```
+
+### Dataset
+
+The QM9 dataset is automatically downloaded and processed by
+PyTorch Geometric upon first execution.
+
+The dataset is cached locally at:
+
+```text
+~/Library/Caches/molecular-learning/QM9/
+```
+
+Subsequent executions reuse the cached dataset.
+
+The dataset is excluded from version control.
+
+### Visualization
+
+The notebooks use Matplotlib for static visualizations and
+py3Dmol for interactive molecular visualization.
+
+Interactive visualizations may require local notebook execution
+and a WebGL-compatible browser.
